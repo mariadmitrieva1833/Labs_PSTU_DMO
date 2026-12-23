@@ -170,16 +170,47 @@ void print(list& a)
     }
 }
 
-void doublelist(list& a)
+void sort(list& a)
 {
-    int first = a.size;
-    Node* cur = a.head;
-    for (int i = 0; i < first; i++)
+    Node*cur = a.head;
+    Node*sorted = nullptr;
+    while (cur!=nullptr)
     {
-        pushback(a, cur->key);
-        cur = cur->next;
+        Node*next = cur->next;
+        if(sorted == nullptr || cur->key>=sorted->key)
+        {
+            cur->next=sorted;
+            sorted = cur;
+        }
+        else
+        {
+            Node* target = sorted;
+            while (target->next != nullptr && target->next->key < cur->key)
+            {
+                target->prev=target;
+                target = target->next;
+            }
+            cur->next = target->next;
+            target->next = cur;
+            target->prev->next=target;
+            print(a);
+        }
     }
 }
+
+void deletelist(list&a)
+{
+    Node*cur = a.head;
+    while (cur!=nullptr)
+    {
+        Node*temp = cur;
+        cur=cur->next;
+        delete temp;
+        a.size--;
+    }
+    a.head = nullptr;
+}
+
 
 int main()
 {
@@ -230,9 +261,12 @@ int main()
     print(a);
     cout << endl << endl;
 
-    cout << "=== 6. УДВОЕНИЕ СПИСКА ===" << endl;
-    doublelist(a);
-    cout << "Удвоенный список: ";
+    cout << "=== 6. CОРТИРОВКА СПИСКА ===" << endl;
+    sort(a);
+    print(a);
+
+    cout << "=== 6. УДАЛЕНИЕ СПИСКА ===" << endl;
+    deletelist(a);
     print(a);
     cout << endl;
 
